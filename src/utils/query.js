@@ -1,4 +1,5 @@
-const { each } = require("./array");
+const { each, map, every } = require("./array");
+const { trim } = require("./string");
 
 function AnalysisCss(css) {
   var cssObj = [];
@@ -64,13 +65,12 @@ function checkElementCssChain(element, css, last) {
       if (++i === len) {
         return true;
       }
-    } else {
-      if (i === 0) {
-        return false;
-      }
+    } else if (i === 0) {
+      return false;
     }
     element = element.parentNode;
   }
+  return false;
 }
 
 function arrayIndex(arr, value) {
@@ -111,4 +111,19 @@ function querySelectorAll(css, parents) {
   return elements;
 }
 
-module.exports = { querySelectorAll };
+function resolveSelector(selector) {
+  if (selector == null) return [];
+  if (selector.nodeType) return [selector];
+  if (typeof selector === "object") {
+    if (typeof selector.length === "number") {
+      return Array.prototype.slice.call(selector);
+    }
+    return [];
+  }
+  if (typeof selector === "string") {
+    return querySelectorAll(selector, [document]);
+  }
+  return [];
+}
+
+module.exports = { querySelectorAll, AnalysisCss, checkElementCssChain, resolveSelector };

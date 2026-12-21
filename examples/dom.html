@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-<html lang="cn_zh">
-
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>demo</title>
+  <title>DOM 操作示例</title>
   <script src="../dist/myQuery.js"></script>
 </head>
-
 <body>
-  <p>hell world</p>
-  <p>a string</p>
-  <p>a next string</p>
+  <ul id="list">
+    <li>item 1</li>
+    <li>item 2</li>
+  </ul>
+
   <script>
-    $("body").css({ backgroundColor: "red" });
-    $("p").css("color", "blue");
+    // 样式：对象赋值 / 单属性赋值
+    $("#list").css({ backgroundColor: "#f5f5f5", padding: "8px" });
+    $("li").css("color", "#1976d2");
 
-    $('p').map((el) => {
-      console.log(el)
-      return
-    })
-    // var s = $.get({ a: 3, b: 444, c: { d: 33, e: [{ b: "&dds?=dd" }] } });
+    // 插入：append / prepend
+    $("#list").append("<li>item 3</li>");
+    $("#list").prepend("<li>item 0</li>");
 
+    // 遍历：each / map
+    var i = 0;
+    $("li").each(function (el) {
+      el.dataset.index = i++;
+    });
+    var texts = $("li").map(function (el) {
+      return el.textContent.trim();
+    });
+    console.log(texts);
   </script>
 </body>
-
 </html>

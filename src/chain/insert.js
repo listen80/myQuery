@@ -1,55 +1,73 @@
+const { each } = require("../utils/array");
+const { parseHTML } = require("../utils/html");
+const { resolveSelector } = require("../utils/query");
 
-const createTextNode = document.createTextNode
+function toNodes(content) {
+  if (content == null) return [];
+  if (typeof content === "string") {
+    return /^\s*<[\s\S]*>/.test(content)
+      ? Array.prototype.slice.call(parseHTML(content))
+      : [document.createTextNode(content)];
+  }
+  if (content.nodeType) return [content];
+  if (typeof content.length === "number") {
+    return Array.prototype.slice.call(content);
+  }
+  return [];
+}
 
 module.exports = {
-    before: function (text) {
-        if (typeof text === "object") {
-        } else {
-        }
-        return this.each(function (element) {
-            element.parentNode.insertBefore(createTextNode(text), element);
-        });
-    },
-    after: function (text) {
-        return this.each(function (element) {
-            element.parentNode.insertBefore(
-                createTextNode(text),
-                element.nextSibling
-            );
-        });
-    },
-    insertAfter: function (text) {
-        return this.each(function (element) {
-            element.parentNode.insertBefore(
-                createTextNode(text),
-                element.nextSibling
-            );
-        });
-    },
-    append: function (text) {
-        var element = this[0];
-        text.each(function (e) {
-            element.insertBefore(e, null);
-        });
-        // return this.each(function(element) {
-        //     element.insertBefore(createTextNode(text), null);
-        // })
+  before: function (content) {
+    var nodes = toNodes(content);
+    return this.each(function (element) {
+      var parent = element.parentNode;
+      if (!parent) return;
+      nodes.forEach(function (node) {
+        parent.insertBefore(node, element);
+      });
+    });
+  },
 
-        return this;
-    },
-    prepend: function (text) {
-        return this.each(function (element) {
-            element.insertBefore(createTextNode(text), element.firstChild);
-        });
-    },
-    appendTo: function (cssSelector) {
-        var dist = $(cssSelector)[0];
-        if (dist) {
-            each(this, function (element) {
-                dist.appendChild(element);
-            });
-        }
+  after: function (content) {
+    var nodes = toNodes(content);
+    return this.each(function (element) {
+      var parent = element.parentNode;
+      if (!parent) return;
+      nodes.forEach(function (node) {
+        parent.insertBefore(node, element.nextSibling);
+      });
+    });
+  },
 
-        return this;
-    },
-}
+  insertAfter: function (content) {
+    return this.after(content);
+  },
+
+  append: function (content) {
+    var nodes = toNodes(content);
+    return this.each(function (element) {
+      nodes.forEach(function (node) {
+        element.appendChild(node);
+      });
+    });
+  },
+
+  prepend: function (content) {
+    var nodes = toNodes(content);
+    return this.each(function (element) {
+      nodes.forEach(function (node) {
+        element.insertBefore(node, element.firstChild);
+      });
+    });
+  },
+
+  appendTo: function (selector) {
+    var dist = resolveSelector(selector)[0];
+    if (dist) {
+      each(this, function (element) {
+        dist.appendChild(element);
+      });
+    }
+    return this;
+  },
+};

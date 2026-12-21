@@ -16,6 +16,13 @@ function each(obj, fn) {
 }
 
 function map(obj, fn) {
+  if (typeof obj.length === "number") {
+    var out = [];
+    for (var i = 0, len = obj.length; i < len; i++) {
+      out[i] = fn.call(obj[i], obj[i], i, obj);
+    }
+    return out;
+  }
   var clone = {};
   for (var x in obj) {
     if (obj.hasOwnProperty(x)) {

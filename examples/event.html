@@ -1,26 +1,32 @@
 <!DOCTYPE html>
-<html lang="cn_zh">
-
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>event</title>
+  <title>事件监听示例</title>
   <script src="../dist/myQuery.js"></script>
 </head>
-
 <body>
+  <div id="box">
+    <p class="item">点击我（委托）</p>
+    <p class="item">点我也一样（委托）</p>
+  </div>
+
   <script>
-    $(() => {
+    // 就绪回调
+    $(function () {
       console.log("ready");
-    })
-    $('p').on("click", (e) => {
-      console.log(e, "click");
     });
 
-  </script>
-  <p>hell world</p>
-  <p>a string</p>
-  <p>a next string</p>
-</body>
+    // 直接绑定
+    $("#box").on("click", function (e) {
+      console.log("box clicked", e.target);
+    });
 
+    // 事件委托：匹配 .item 子元素
+    $("#box").on("click", ".item", function (e, target) {
+      console.log("item clicked:", target.textContent);
+    });
+  </script>
+</body>
 </html>

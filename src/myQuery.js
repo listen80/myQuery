@@ -1,26 +1,19 @@
 const { HTMLCollection } = require("./Collection");
-const { querySelectorAll } = require("./utils/query");
+const { querySelectorAll, resolveSelector } = require("./utils/query");
 const { parseHTML } = require("./utils/html");
 
 function myQuery(selector) {
     if (selector == null) {
         selector = [];
-    } else if (selector[0] === "<") {
+    } else if (typeof selector === "string" && selector[0] === "<") {
         selector = parseHTML(selector);
-    } else if (typeof selector === "object") {
-        if (selector instanceof Node) {
-            selector = [selector];
-        } else if (selector instanceof HTMLCollection) {
-            return selector
-        } else {
-            throw "$: error selector" + selector
-        }
-    } else if (typeof selector === "string") {
-        selector = querySelectorAll(selector) || [];
     } else if (typeof selector === "function") {
+        var ready = function () { selector(myQuery); };
         return document.readyState === "complete"
-            ? selector($)
-            : $(document).on("DOMContentLoaded", selector);
+            ? ready()
+            : myQuery(document).on("DOMContentLoaded", ready);
+    } else {
+        selector = resolveSelector(selector);
     }
     return new HTMLCollection(selector);
 }

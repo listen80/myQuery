@@ -1,21 +1,16 @@
 <!DOCTYPE html>
-<html lang="cn_zh">
-
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ajax</title>
+  <title>Cookie 示例</title>
   <script src="../dist/myQuery.js"></script>
 </head>
-
 <body>
   <div id="app"></div>
   <script>
-    document.cookie = "name=value; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT"
-    $("#app").html(`<h1>${$.cookie('name')}</h1>`)
-
+    $.cookie("name", "listen80", 7);
+    $("#app").html("<h1>" + $.cookie("name") + "</h1>");
   </script>
-
 </body>
-
 </html>

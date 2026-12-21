@@ -1,20 +1,26 @@
 <!DOCTYPE html>
-<html lang="cn_zh">
-
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>event</title>
+  <title>属性操作示例</title>
   <script src="../dist/myQuery.js"></script>
 </head>
-
 <body>
-  <a href="">jump</a>
+  <a id="link" href="https://example.com" title="示例链接">jump</a>
+  <input id="name" type="text" value="hello" />
+
   <script>
-    $('body').attr('id', 'app')
-    $('a').attr('href', '/')
+    // 读取 / 写入属性
+    $("#link").attr("title", "新标题");
+    $("#link").attr({ target: "_blank", rel: "noopener" });
+
+    // prop 读取 DOM 属性
+    console.log($("#link").prop("tagName"));
+
+    // 表单取值 / 赋值
+    console.log($("#name").val());
+    $("#name").val("world");
   </script>
-
 </body>
-
 </html>

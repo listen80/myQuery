@@ -1,3 +1,5 @@
+const { each } = require("../../utils/array");
+
 function EventBus() {
   this.lists = [];
 }
@@ -13,14 +15,13 @@ EventBus.prototype.on = function (callback) {
 };
 
 EventBus.prototype.off = function (callback) {
-  callback
-    ? each(this.lists, function (argument, index) {
-      if (callback === argument) {
-        this.lists.splice(index, 1);
-        return false;
-      }
-    })
-    : (this.lists = []);
+  if (!callback) {
+    this.lists = [];
+    return;
+  }
+  this.lists = this.lists.filter(function (item) {
+    return item !== callback;
+  });
 };
 
 module.exports = { EventBus };
