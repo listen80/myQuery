@@ -2,6 +2,10 @@
 
 轻量 DOM 操作库，风格类似 jQuery，无运行时依赖，UMD 打包后全局挂载为 `$`。
 
+## 预览
+
+<https://listen80.github.io/myQuery/>
+
 ## 安装与引用
 
 浏览器直接引用构建产物：
